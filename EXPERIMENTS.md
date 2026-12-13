@@ -92,3 +92,5 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=6 PYTHONPATH=src .venv/bin/python -u scri
 ```bash
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=6 PYTHONPATH=src .venv/bin/python -u scripts/cpu_v2.py --only-model yeti --queries-per-day 100000 --output artifacts/cpu-v2-full
 ```
+
+Полный CPU-прогон завершился за 344,6 секунды. Обучение включало 37 524 запроса, 3 751 817 кандидатов и 47 011 положительных пар. Выбрана та же смесь: 25% YetiRank, 400 деревьев, и 75% исходного ансамбля. NDCG@10 на расширенной разметке: −4 = 0,164019, −3 = 0,155013, −2 = 0,158023. На −2 прирост +0,000276, 95%-й bootstrap по покупателям [−0,000291; +0,000918]. Условие положительного прироста на обоих днях разработки снова не выполнено. Новые файлы Stepik не создавались. Отчёт сохранён в `docs/cpu-v2-full-report.json`, модель локально в `artifacts/cpu-v2-full/yeti.cbm`.

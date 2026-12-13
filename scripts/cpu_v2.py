@@ -64,6 +64,8 @@ def main(args):
                   thread_count=6,random_seed=42,verbose=100,allow_writing_files=False,border_count=64)
     specs=[]
     for use_relative in (False,True):
+        if args.only_model and args.only_model.endswith('_relative') != use_relative:
+            continue
         f=relative(x,groups) if use_relative and x is not None else x
         for name,cls,objective in [('logloss',CatBoostClassifier,'Logloss'),('yeti',CatBoostRanker,'YetiRank')]:
             key=name+('_relative' if use_relative else '')
