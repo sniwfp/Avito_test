@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local datasets, metrics caches, trained weights and Stepik submission
+/data/
+/artifacts/
+/answer.csv
+*.parquet
+*.cbm
+*.npy
+*.npz
+*.pt
+*.dylib
+.env*
